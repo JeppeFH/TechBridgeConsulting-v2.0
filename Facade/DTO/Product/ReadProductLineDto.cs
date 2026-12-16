@@ -1,6 +1,6 @@
 namespace Facade.DTO.Product;
 
-public class ProductLineDto
+public class ReadProductLineDto
 {
     public Guid ProductLineId { get; set; }
     public Guid BookingId { get; set; }

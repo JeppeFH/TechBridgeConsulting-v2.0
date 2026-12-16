@@ -63,6 +63,14 @@ public class ServiceRepository : IServiceRepository
             service.StandardDuration
             );
 
+        if (service.IsDeleted)
+        {
+            existing.Delete();
+        } else
+        {
+            existing.Restore();
+        }
+
         await context.SaveChangesAsync();
     }
 }

@@ -8,4 +8,5 @@ public interface ICampaignRepository
     Task<List<CampaignEntity>> GetAllAsync();
     Task AddAsync(CampaignEntity campaign);
     Task UpdateAsync(CampaignEntity campaign);
+    Task DeleteAsync(Guid campaignId);
 }

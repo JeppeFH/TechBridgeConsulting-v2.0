@@ -7,6 +7,12 @@ public class ProductEntity
     public string Name { get; private set; } = null!;
     public decimal Price { get; private set; }
 
+
+    /* Soft delete: rækken bliver i databasen, så gamle bookinger stadig kan vise den */
+    public bool IsDeleted { get; private set; }
+    public void Delete() => IsDeleted = true;
+    public void Restore() => IsDeleted = false;
+
     private ProductEntity() { }
 
     public ProductEntity(string name, decimal price)

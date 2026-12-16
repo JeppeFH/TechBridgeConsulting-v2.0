@@ -40,7 +40,7 @@ public class GetBookingByPricePreviewQuery : IGetBookingPricePreviewQuery
             EmployeeEntity? employee = await _employeeRepository.GetById(line.EmployeeId);
             ServiceEntity? service = await _serviceRepository.GetByIdAsync(line.ServiceId);
 
-            if (employee is null || service is null)
+            if (employee is null || service is null || employee.IsDeleted || service.IsDeleted)
             {
                 continue;
             }
@@ -53,7 +53,7 @@ public class GetBookingByPricePreviewQuery : IGetBookingPricePreviewQuery
         {
             ProductEntity? product = await _productRepository.GetById(line.ProductId);
 
-            if (product is not null)
+            if (product is not null && !product.IsDeleted)
             {
                 booking.AddProductLine(product, line.Quantity);
             }

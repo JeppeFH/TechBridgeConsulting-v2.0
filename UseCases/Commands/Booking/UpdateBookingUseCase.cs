@@ -134,6 +134,11 @@ public class UpdateBookingUseCase : IUpdateBookingUseCase
                     throw new InvalidOperationException("Dette produkt findes ikke");
                 }
 
+                if (product.IsDeleted)
+                {
+                    throw new InvalidOperationException("Et slettet produkt kan ikke tilføjes.");
+                }
+
                 booking.AddProductLine(product, line.Quantity);
 
             }
@@ -192,6 +197,11 @@ public class UpdateBookingUseCase : IUpdateBookingUseCase
         if (employee is null || service is null)
         {
             throw new InvalidOperationException("Medarbejder eller ydelse findes ikke.");
+        }
+
+        if (employee.IsDeleted || service.IsDeleted)
+        {
+            throw new InvalidOperationException("En slettet medarbejder eller ydelse kan ikke bookes.");
         }
 
         if (!employee.CanPerform(service.ServiceId))

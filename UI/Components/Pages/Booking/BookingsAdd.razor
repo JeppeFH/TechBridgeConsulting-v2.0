@@ -215,7 +215,7 @@
                         <label class="field-label">Produkt</label>
                         <select class="form-select" @bind="line.ProductId" @bind:after="RefreshPreview">
                             <option value="@Guid.Empty">Vælg produkt</option>
-                            @foreach (ProductDto product in _products.OrderBy(p => p.Name))
+                            @foreach (ReadProductDto product in _products.OrderBy(p => p.Name))
                             {
                                 <option value="@product.ProductId">@product.Name · @product.Price.ToString("N2", Danish) kr.</option>
                             }
@@ -334,7 +334,7 @@
     private List<ReadCustomerDto> _customers = new List<ReadCustomerDto>();
     private List<ReadServiceDto> _services = new List<ReadServiceDto>();
     private List<ReadEmployeeDto> _employees = new List<ReadEmployeeDto>();
-    private List<ProductDto> _products = new List<ProductDto>();
+    private List<ReadProductDto> _products = new List<ReadProductDto>();
 
     private ReadBookingDto? _preview;
     private string? _previewError;

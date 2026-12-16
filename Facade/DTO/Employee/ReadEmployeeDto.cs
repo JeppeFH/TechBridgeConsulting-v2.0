@@ -13,4 +13,6 @@ public class ReadEmployeeDto
     public bool IsFreelancer { get; set; }
     public ExperienceLevel ExperienceLevel { get; set; }
     public List<Guid> ServiceIds { get; set; } = new List<Guid>();
+
+    public bool IsDeleted { get; set; }
 }

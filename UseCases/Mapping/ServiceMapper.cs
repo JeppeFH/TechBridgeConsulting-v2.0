@@ -13,7 +13,9 @@ internal static class ServiceMapper
             ServiceNumber = service.ServiceNumber,
             ServiceName = service.ServiceName,
             StandardHourlyRate = service.StandardHourlyRate,
-            StandardDuration = service.StandardDuration
+            StandardDuration = service.StandardDuration,
+
+            IsDeleted = service.IsDeleted
         };
     }
 }

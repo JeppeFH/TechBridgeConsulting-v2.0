@@ -64,6 +64,14 @@ public class CustomerRepository : ICustomerRepository
         existing.ChangeNotes(customer.Notes);
         existing.ChangeAddress(customer.Address);
 
+        if (customer.IsDeleted)
+        {
+            existing.Delete();
+        } else
+        {
+            existing.Restore();
+        }
+
         /* Context sammenligner existing med det den husker og gemmer kun forskellen  */
         await context.SaveChangesAsync();
     }

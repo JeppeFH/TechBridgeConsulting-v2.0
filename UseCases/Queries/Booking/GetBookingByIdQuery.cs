@@ -29,7 +29,7 @@ public class GetBookingByIdQuery : IGetBookingByIdQuery
 
         ReadBookingDto dto = BookingMapper.ToDto(booking);
 
-        foreach (ProductLineDto line in dto.ProductLines)
+        foreach (ReadProductLineDto line in dto.ProductLines)
         {
             ProductEntity? product = await _productRepository.GetById(line.ProductId);
 

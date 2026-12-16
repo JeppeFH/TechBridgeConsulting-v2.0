@@ -25,7 +25,9 @@ internal static class CustomerMapper
             Notes = customer.Notes,
 
             CompletedBookings = completedBookings,
-            LoyaltyLevel = LoyaltyPolicy.GetLevel(completedBookings)
+            LoyaltyLevel = LoyaltyPolicy.GetLevel(completedBookings),
+
+            IsDeleted = customer.IsDeleted
         };
     }
 }

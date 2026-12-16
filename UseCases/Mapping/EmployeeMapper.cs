@@ -20,7 +20,9 @@ internal static class EmployeeMapper
             PhoneNumber = employee.ContactInfo.PhoneNumber,
             IsFreelancer = employee.IsFreelancer,
             ExperienceLevel = employee.ExperienceLevel,
-            ServiceIds = employee.Competencies.Select(c => c.ServiceId).ToList()
+            ServiceIds = employee.Competencies.Select(c => c.ServiceId).ToList(),
+
+            IsDeleted = employee.IsDeleted
         };
     }
 }
