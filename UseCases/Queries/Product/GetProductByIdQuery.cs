@@ -15,7 +15,7 @@ public class GetProductByIdQuery : IGetProductByIdQuery
         _productRepository = productRepository;
     }
 
-    public async Task<ProductDto?> Execute(Guid productId)
+    public async Task<ReadProductDto?> Execute(Guid productId)
     {
         ProductEntity? product = await _productRepository.GetById(productId);
 

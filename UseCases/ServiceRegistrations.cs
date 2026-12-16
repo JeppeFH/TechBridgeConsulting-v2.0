@@ -6,7 +6,6 @@ using UseCases.Commands.Employee;
 using UseCases.Queries.Employee;
 
 using Facade.Commands.Customer;
-using UseCases.Commands.Customer;
 using Facade.Queries.Customer;
 using UseCases.Queries.Customer;
 
@@ -32,6 +31,7 @@ using UseCases.Queries.Booking;
 
 using Facade.Queries.Discount;
 using UseCases.Queries.Discount;
+using UseCases.Commands.Customer;
 
 namespace UseCases;
 
@@ -44,31 +44,40 @@ public static class ServiceRegistrations
         services.AddScoped<IUpdateEmployeeUseCase, UpdateEmployeeUseCase>();
         services.AddScoped<IGetAllEmployeesQuery, GetAllEmployeesQuery>();
         services.AddScoped<IGetEmployeeByIdQuery, GetEmployeeByIdQuery>();
+        services.AddScoped<IDeleteEmployeeUseCase, DeleteEmployeeUseCase>();
+        services.AddScoped<IRestoreEmployeeUseCase, RestoreEmployeeUseCase>();
 
         /* Kunder */
         services.AddScoped<ICreateCustomerUseCase, CreateCustomerUseCase>();
         services.AddScoped<IUpdateCustomerUseCase, UpdateCustomerUseCase>();
         services.AddScoped<IGetAllCustomersQuery, GetAllCustomersQuery>();
         services.AddScoped<IGetCustomerByIdQuery, GetCustomerByIdQuery>();
+        services.AddScoped<IDeleteCustomerUseCase, DeleteCustomerUseCase>();
+        services.AddScoped<IRestoreCustomerUseCase, RestoreCustomerUseCase>();
 
         /* Ydelser */
         services.AddScoped<ICreateServiceUseCase, CreateServiceUseCase>();
         services.AddScoped<IUpdateServiceUseCase, UpdateServiceUseCase>();
         services.AddScoped<IGetServiceByIdQuery, GetServiceByIdQuery>();
         services.AddScoped<IGetAllServicesQuery, GetAllServicesQuery>();
+        services.AddScoped<IDeleteServiceUseCase, DeleteServiceUseCase>();
+        services.AddScoped<IRestoreServiceUseCase, RestoreServiceUseCase>();
 
         /* Produkter */
         services.AddScoped<ICreateProductUseCase, CreateProductUseCase>();
         services.AddScoped<IUpdateProductUseCase, UpdateProductUseCase>();
         services.AddScoped<IGetAllProductsQuery, GetAllProductsQuery>();
         services.AddScoped<IGetProductByIdQuery, GetProductByIdQuery>();
+        services.AddScoped<IDeleteProductUseCase, DeleteProductUseCase>();
+        services.AddScoped<IRestoreProductUseCase, RestoreProductUseCase>();
 
         /* Kampagner */
         services.AddScoped<ICreateCampaignUseCase, CreateCampaignUseCase>();
         services.AddScoped<IUpdateCampaignUseCase, UpdateCampaignUseCase>();
         services.AddScoped<IGetAllCampaignsQuery, GetAllCampaignsQuery>();
         services.AddScoped<IGetCampaignByIdQuery, GetCampaignById>();
-        
+        services.AddScoped<IDeleteCampaignUseCase, DeleteCampaignUseCase>();
+
         /* Booking */
         services.AddScoped<ICreateBookingUseCase, CreateBookingUseCase>();
         services.AddScoped<IUpdateBookingUseCase, UpdateBookingUseCase>();

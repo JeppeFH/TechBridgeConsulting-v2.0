@@ -14,6 +14,12 @@ public class CustomerEntity
     public VOCustomerAddress Address { get; private set; } = null!;
     public string? Notes { get; private set; }
 
+
+    /* Soft delete: rækken bliver i databasen, så gamle bookinger stadig kan vise den */
+    public bool IsDeleted { get; private set; }
+    public void Delete() => IsDeleted = true;
+    public void Restore() => IsDeleted = false;
+
     private CustomerEntity() { }
 
     public CustomerEntity(string companyName, DateOnly foundingDate, string cvrNumber, 

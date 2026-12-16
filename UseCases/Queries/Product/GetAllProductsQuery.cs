@@ -16,7 +16,7 @@ public class GetAllProductsQuery : IGetAllProductsQuery
         _productRepository = productRepository;
     }
 
-    public async Task<List<ProductDto>> Execute()
+    public async Task<List<ReadProductDto>> Execute()
     {
         List<ProductEntity> products = await _productRepository.GetAll();
 

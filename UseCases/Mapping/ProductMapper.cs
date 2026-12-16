@@ -7,14 +7,16 @@ namespace UseCases.Mapping;
 // Holder det et sted, så alle queries returneres i samme format.
 internal static class ProductMapper
 {
-    public static ProductDto ToDto(ProductEntity product)
+    public static ReadProductDto ToDto(ProductEntity product)
     {
-        return new ProductDto
+        return new ReadProductDto
         {
             ProductId = product.ProductId,
             ProductNumber = product.ProductNumber,
             Name = product.Name,
-            Price = product.Price
+            Price = product.Price,
+
+            IsDeleted = product.IsDeleted
         };
     }
 }

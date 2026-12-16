@@ -54,4 +54,21 @@ public class CampaignRepository : ICampaignRepository
 
         await context.SaveChangesAsync();
     }
+
+    public async Task DeleteAsync(Guid campaignId)
+    {
+        using AppDbContext context = _dbContextFactory.CreateDbContext();
+
+        CampaignEntity? existing = await context.Campaigns
+            .Include(c => c.Services)
+            .FirstOrDefaultAsync(c => c.CampaignId == campaignId);
+
+        if (existing is null)
+        {
+            throw new InvalidOperationException("Kampagnen findes ikke.");
+        }
+
+        context.Campaigns.Remove(existing);
+        await context.SaveChangesAsync();
+    }
 }

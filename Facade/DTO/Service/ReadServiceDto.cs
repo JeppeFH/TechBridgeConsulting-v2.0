@@ -7,4 +7,6 @@ public class ReadServiceDto
     public string ServiceName { get; set; } = string.Empty;
     public decimal StandardHourlyRate { get; set; }
     public decimal StandardDuration { get; set; }
+
+    public bool IsDeleted { get; set; }
 }

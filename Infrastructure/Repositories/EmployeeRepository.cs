@@ -69,6 +69,15 @@ public class EmployeeRepository : IEmployeeRepository
         existing.ChangeFreelancerStatus(employee.IsFreelancer);
         existing.ChangeCompetencies(employee.Competencies.Select(c => c.ServiceId));
 
+        if (employee.IsDeleted)
+        {
+            existing.Delete();
+        }
+        else
+        {
+            existing.Restore();
+        }
+
         /* Context sammenligner existing med det den husker og gemmer kun forskellen  */
         await context.SaveChangesAsync();
     }

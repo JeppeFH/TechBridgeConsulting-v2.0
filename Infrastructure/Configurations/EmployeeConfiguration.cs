@@ -41,5 +41,7 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<EmployeeEntity>
 
         /* EF Core læser og skriver private _competencies list */
         builder.Navigation(e => e.Competencies).UsePropertyAccessMode(PropertyAccessMode.Field);
+
+        builder.Property(c => c.IsDeleted).IsRequired();
     }
 }

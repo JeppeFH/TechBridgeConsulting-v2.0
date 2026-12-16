@@ -57,6 +57,15 @@ public class ProductRepository : IProductRepository
         existing.ChangeName(product.Name);
         existing.ChangePrice(product.Price);
 
+        if (product.IsDeleted)
+        {
+            existing.Delete();
+        }
+        else
+        {
+            existing.Restore();
+        }
+
         await context.SaveChangesAsync();
     }
 }

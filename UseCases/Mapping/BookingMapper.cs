@@ -43,7 +43,7 @@ internal static class BookingMapper
 
         foreach (ProductLine line in booking.ProductLines)
         {
-            ProductLineDto lineDto = new ProductLineDto
+            ReadProductLineDto lineDto = new ReadProductLineDto
             {
                 ProductLineId = line.ProductLineId,
                 BookingId = line.BookingId,

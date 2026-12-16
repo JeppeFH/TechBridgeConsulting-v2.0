@@ -5,5 +5,5 @@ namespace Facade.Queries.Product;
 /* ! (Returnerer intet hvis produktet ikke findes.) */
 public interface IGetProductByIdQuery
 {
-    Task<ProductDto?> Execute(Guid productId);
+    Task<ReadProductDto?> Execute(Guid productId);
 }

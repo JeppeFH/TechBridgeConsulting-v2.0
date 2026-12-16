@@ -39,5 +39,7 @@ public class CustomerConfiguration : IEntityTypeConfiguration<CustomerEntity>
         });
 
         builder.Property(c => c.Notes).HasMaxLength(1000);
+
+        builder.Property(c => c.IsDeleted).IsRequired();
     }
 }

@@ -18,5 +18,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<ProductEntity>
 
         builder.Property(p => p.Name).IsRequired().HasMaxLength(100);
         builder.Property(p => p.Price).IsRequired().HasPrecision(18, 2);
+
+        builder.Property(c => c.IsDeleted).IsRequired();
     }
 }

@@ -17,6 +17,12 @@ public class EmployeeEntity
     public bool IsFreelancer { get; private set; }
     public ExperienceLevel ExperienceLevel { get; private set; }
 
+    /* Soft delete: rækken bliver i databasen, så gamle bookinger stadig kan vise den */
+    public bool IsDeleted { get; private set; }
+    public void Delete() => IsDeleted = true;
+    public void Restore() => IsDeleted = false;
+
+
     /* Ydelser som medarbejder kan udføre. Kan kun ændres ud fra metoderne */
     public IReadOnlyCollection<EmployeeCompetency> Competencies => _competencies.AsReadOnly();
 

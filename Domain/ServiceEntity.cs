@@ -10,10 +10,15 @@ public class ServiceEntity
     public decimal StandardHourlyRate { get; private set; }
     public decimal StandardDuration { get; private set; }
 
+
+    /* Soft delete: rækken bliver i databasen, så gamle bookinger stadig kan vise den */
+    public bool IsDeleted { get; private set; }
+    public void Delete() => IsDeleted = true;
+    public void Restore() => IsDeleted = false;
+
     // Constructor til EF Core
     private ServiceEntity() { }
 
-     
     public ServiceEntity(string serviceName, decimal standardHourlyRate, decimal standardDuration)
     {
         ServiceId = Guid.NewGuid();

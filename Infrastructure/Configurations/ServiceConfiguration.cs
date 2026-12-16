@@ -20,5 +20,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<ServiceEntity>
         builder.Property(s => s.ServiceName).HasMaxLength(100).IsRequired();
         builder.Property(s => s.StandardHourlyRate).HasPrecision(18, 2);
         builder.Property(s => s.StandardDuration).HasPrecision(5, 2);
+
+        builder.Property(c => c.IsDeleted).IsRequired();
     }
 }

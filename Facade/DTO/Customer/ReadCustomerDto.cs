@@ -20,4 +20,6 @@ public class ReadCustomerDto
 
     public int CompletedBookings { get; set; }
     public LoyaltyLevelEnum LoyaltyLevel { get; set; }
+
+    public bool IsDeleted { get; set; }
 }
