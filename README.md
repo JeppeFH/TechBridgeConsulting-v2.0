@@ -1,4 +1,6 @@
-# TechBridge Consulting – Bookingsystem
+# TechBridge Consulting – Bookingsystem v2.0
+
+**Version 2.0** er en videreudvikling af [JeppeFH/TechBridgeConsulting](https://github.com/JeppeFH/TechBridgeConsulting/tree/v1.0-aflevering)
 
 Bookingsystem til konsulenthuset TechBridge Consulting. Systemet samler kunder, medarbejdere, ydelser, produkter, kampagner og bookinger ét sted og erstatter virksomhedens regneark og whiteboard.
 
