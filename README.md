@@ -30,7 +30,7 @@ Løsningen følger Domain-Centric Architecture. Forretningslogikken ligger i cen
 | `UseCases` | Én klasse pr. use case og query samt mappers fra entiteter til DTO'er |
 | `Facade` | Interfaces og DTO'er, som brugergrænsefladen kommunikerer gennem |
 | `Infrastructure` | EF Core, `AppDbContext`, repositories, konfigurationer og migrationer |
-| `TechBridgeConsulting` | Blazor Server-brugergrænsefladen |
+| `UI` | Blazor Server-brugergrænsefladen |
 | `UnitTests` | Unit tests af forretningsregler og use cases |
 
 Centrale arkitekturbeslutninger er dokumenteret som Architecture Decision Records i [`Docs/Decisions`](Docs/Decisions).
